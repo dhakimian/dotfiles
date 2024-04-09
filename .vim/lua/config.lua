@@ -1,5 +1,6 @@
 local LspConfig = require('lspconfig')
--- Only show virtual text for WARN and ERROR diagnostics
+local capabilities = vim.lsp.protocol.make_client_capabilities()
+-- Only show virtual text for WARN and ERROR diagnostics (details can still be viewed with keymaps below)
 vim.diagnostic.config({virtual_text = {severity = {min=vim.diagnostic.severity.WARN}}})
 -- Mappings.
 -- See `:help vim.diagnostic.*` for documentation on any of the below functions
@@ -8,12 +9,13 @@ local keymap_opts = { noremap=true, silent=true }
 --vim.keymap.set('n', '[d', '<cmd>lua vim.diagnostic.goto_prev()<CR>', keymap_opts)
 --vim.keymap.set('n', ']d', '<cmd>lua vim.diagnostic.goto_next()<CR>', keymap_opts)
 --vim.keymap.set('n', '<space>dl', '<cmd>lua vim.diagnostic.setloclist()<CR>', keymap_opts)
-vim.keymap.set('n', '<space>d', vim.diagnostic.open_float, keymap_opts)
+vim.keymap.set('n', '<leader>d', vim.diagnostic.open_float, keymap_opts)
 vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, keymap_opts)
 vim.keymap.set('n', ']d', vim.diagnostic.goto_next, keymap_opts)
 vim.keymap.set('n', '[e', '<cmd>lua vim.diagnostic.goto_prev({severity=vim.diagnostic.severity.ERROR})<CR>', keymap_opts)
 vim.keymap.set('n', ']e', '<cmd>lua vim.diagnostic.goto_next({severity=vim.diagnostic.severity.ERROR})<CR>', keymap_opts)
-vim.keymap.set('n', '<space>dl', vim.diagnostic.setloclist, keymap_opts)
+vim.keymap.set('n', '<leader>dl', vim.diagnostic.setloclist, keymap_opts)
+vim.keymap.set('n', '<leader>a', vim.lsp.buf.code_action, keymap_opts)
 
 -- Use an on_attach function to only map the following keys
 -- after the language server attaches to the current buffer
@@ -33,6 +35,10 @@ local on_attach = function(client, bufnr)
 		toggle_key = '<C-l>' -- <C-k> in insert mode is already used for digraphs
 	}
 	require 'lsp_signature'.on_attach(lsp_sig_cfg, bufnr)
+
+	--support for v:lua.vim.lsp.formatexpr() seems to vary by lsp server, so just stay using default vim behavior for things like `gq`
+	--(TODO: have this be set individually per lsp server)
+	vim.api.nvim_buf_set_option(bufnr, "formatexpr", "")
 
 	-- Mappings.
 	-- See `:help vim.lsp.*` for documentation on any of the below functions
@@ -78,10 +84,11 @@ local servers = {
 	} } },
 	bashls = { omni=true },
 	vimls = { omni=true },
-	sumneko_lua = { omni=true },
+	--sumneko_lua = { omni=true, settings={Lua={diagnostics={globals={'vim'}}}} }, --deprecated
+	lua_ls = { omni=true, settings={Lua={diagnostics={globals={'vim'}}}} },
 	--quick_lint_js = { omni=false },
-	--eslint = { omni=false },
-	tsserver = { omni=true },
+	eslint = { omni=false },
+	--tsserver = { omni=true }, --disabled here since it is currently being pulled in by 'typescript' plugin setup below
 	metals = { omni=true, root_dir = LspConfig.util.root_pattern("root.sbt", "build.sbt", "build.sc", "build.gradle", "pom.xml") },
 }
 for lsp,opts in pairs(servers) do
@@ -102,3 +109,7 @@ for lsp,opts in pairs(servers) do
 	end
 	LspConfig[lsp].setup(setup_options)
 end
+require("typescript").setup({
+	disable_commands=false, debug=false, go_to_source_definition={ fallback=true }, server={ on_attach=on_attach_omni }
+--  create vim commands     debug logging         on fail fallback to std lsp def    pass opts to lspconfig setup method
+})

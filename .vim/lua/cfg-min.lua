@@ -9,7 +9,7 @@ local servers = {
 	intelephense = {},
 	bashls = {},
 	vimls = {},
-	sumneko_lua = {},
+	lua_ls = {},
 	tsserver = {},
 }
 for lsp,opts in pairs(servers) do

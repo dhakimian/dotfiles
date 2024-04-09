@@ -1,6 +1,6 @@
 " Vim color file
 " Maintainer:   Daniel Hakimian <dhakimian@nwss.co>
-" Last Change:  2024-01-18
+" Last Change:  2024-02-13
 
 set t_Co=256
 highlight clear
@@ -43,8 +43,6 @@ if &bg == "light"
     hi   Comment      cterm=None       ctermfg=245   ctermbg=None
    "hi   MatchParen   cterm=None       ctermfg=None  ctermbg=254
     hi   MatchParen   cterm=bold       ctermfg=0     ctermbg=254
-   "hi   LineNr       cterm=None       ctermfg=242   ctermbg=255
-    hi   LineNr       cterm=None       ctermfg=245   ctermbg=254
     hi   Constant     cterm=None       ctermfg=124   ctermbg=None
    "hi   Constant     cterm=None       ctermfg=160   ctermbg=None
     hi   String       cterm=None       ctermfg=28    ctermbg=None
@@ -53,16 +51,20 @@ if &bg == "light"
     hi   Identifier   cterm=None       ctermfg=31    ctermbg=None
     hi   Delimiter    cterm=None       ctermfg=200   ctermbg=None
    "hi   Folded       cterm=bold       ctermfg=207   ctermbg=None
-   "hi   FoldColumn   cterm=bold       ctermfg=207   ctermbg=None
+   "hi   FoldColumn   cterm=bold       ctermfg=207   ctermbg=254
     hi   Folded       cterm=bold       ctermfg=21    ctermbg=None
-    hi   FoldColumn   cterm=bold       ctermfg=21    ctermbg=None
-    hi   ColorColumn  cterm=None       ctermfg=None  ctermbg=224
+    hi   FoldColumn   cterm=bold       ctermfg=21    ctermbg=254
+   "hi   LineNr       cterm=None       ctermfg=242   ctermbg=255
+    hi   LineNr       cterm=None       ctermfg=245   ctermbg=254
     hi   CursorLine   cterm=None       ctermfg=None  ctermbg=255
-    hi   CursorLineNr cterm=None       ctermfg=130   ctermbg=None
-    hi   Visual       cterm=None       ctermfg=None  ctermbg=253
-    hi   NonText      cterm=bold       ctermfg=63    ctermbg=231
+   "hi   CursorLineNr cterm=None       ctermfg=130   ctermbg=None
+    hi   CursorLineNr cterm=None       ctermfg=16    ctermbg=254
+    hi   CursorColumn cterm=None       ctermfg=None  ctermbg=255
+    hi   ColorColumn  cterm=None       ctermfg=None  ctermbg=224
     hi   SpecialKey   cterm=None       ctermfg=248   ctermbg=None
     hi   Whitespace   cterm=None       ctermfg=248   ctermbg=None
+    hi   NonText      cterm=bold       ctermfg=63    ctermbg=231
+    hi   Visual       cterm=None       ctermfg=None  ctermbg=253
     hi   TabLine      cterm=underline  ctermfg=16    ctermbg=252
     hi   TabLineFill  cterm=None       ctermfg=None  ctermbg=244
     hi   TabLineSel   cterm=bold       ctermfg=16    ctermbg=None
@@ -77,6 +79,8 @@ if &bg == "light"
     hi   SpellCap     cterm=None       ctermfg=231   ctermbg=27
     hi   SpellLocal   cterm=None       ctermfg=231   ctermbg=45
     hi   SpellRare    cterm=None       ctermfg=231   ctermbg=201
+    hi   TagPunct     cterm=None       ctermfg=33    ctermbg=None
+    hi   Key          cterm=None       ctermfg=33    ctermbg=None
 
 else "bg == "dark"
     hi   Normal       cterm=None       ctermfg=249   ctermbg=16
@@ -85,16 +89,6 @@ else "bg == "dark"
    "hi   Comment      cterm=None       ctermfg=69    ctermbg=None
    "hi   MatchParen   cterm=None       ctermfg=None  ctermbg=20
     hi   MatchParen   cterm=bold       ctermfg=255   ctermbg=235
-   "hi   LineNr       cterm=None       ctermfg=242   ctermbg=233
-   "hi   LineNr       cterm=None       ctermfg=240   ctermbg=235
-    hi   LineNr       cterm=None       ctermfg=242   ctermbg=234
-    hi   Folded       cterm=bold       ctermfg=207   ctermbg=None
-    hi   FoldColumn   cterm=bold       ctermfg=207   ctermbg=None
-    hi   ColorColumn  cterm=None       ctermfg=None  ctermbg=17
-    hi   CursorLine   cterm=None       ctermfg=None  ctermbg=233
-    hi   CursorLineNr cterm=None       ctermfg=254   ctermbg=None
-    hi   NonText      cterm=None       ctermfg=63    ctermbg=232
-    hi   Visual       cterm=None       ctermfg=None  ctermbg=240
     hi   String       cterm=None       ctermfg=34    ctermbg=None
    "hi   String       cterm=None       ctermfg=40    ctermbg=None
    "hi   Type         cterm=None       ctermfg=46    ctermbg=None
@@ -117,10 +111,22 @@ else "bg == "dark"
     hi   PreProc      cterm=None       ctermfg=207   ctermbg=None
    "hi   PreProc      cterm=None       ctermfg=133   ctermbg=None
     hi   Special      cterm=None       ctermfg=201   ctermbg=None
+    hi   Folded       cterm=bold       ctermfg=207   ctermbg=None
+    hi   FoldColumn   cterm=bold       ctermfg=207   ctermbg=234
+   "hi   LineNr       cterm=None       ctermfg=242   ctermbg=233
+   "hi   LineNr       cterm=None       ctermfg=240   ctermbg=235
+    hi   LineNr       cterm=None       ctermfg=242   ctermbg=234
+    hi   CursorLine   cterm=None       ctermfg=None  ctermbg=233
+   "hi   CursorLineNr cterm=None       ctermfg=254   ctermbg=None
+    hi   CursorLineNr cterm=None       ctermfg=251   ctermbg=234
+    hi   CursorColumn cterm=None       ctermfg=None  ctermbg=233
+    hi   ColorColumn  cterm=None       ctermfg=None  ctermbg=17
+    hi   NonText      cterm=None       ctermfg=63    ctermbg=232
+    hi   Visual       cterm=None       ctermfg=None  ctermbg=240
     hi   SpecialKey   cterm=None       ctermfg=20    ctermbg=233
     hi   Whitespace   cterm=None       ctermfg=20    ctermbg=233
     hi   Directory    cterm=None       ctermfg=63    ctermbg=None
-    hi   Title        cterm=None       ctermfg=201   ctermbg=None
+    hi   Title        cterm=None       ctermfg=190   ctermbg=None
     hi   TabLine      cterm=underline  ctermfg=16    ctermbg=247
     hi   TabLineFill  cterm=None       ctermfg=None  ctermbg=250
     hi   TabLineSel   cterm=bold       ctermfg=231   ctermbg=None
@@ -133,8 +139,11 @@ else "bg == "dark"
     hi   ErrorMsg     cterm=bold       ctermfg=231   ctermbg=124
     hi   Error        cterm=None       ctermfg=231   ctermbg=196
     hi   Todo         cterm=None       ctermfg=16    ctermbg=231
-   "hi   Search       cterm=None       ctermfg=None  ctermbg=226
-    hi   Search       cterm=None       ctermfg=None  ctermbg=156
+   "hi   Search       cterm=None       ctermfg=None  ctermbg=156
+    hi   Search       cterm=None       ctermfg=None  ctermbg=229
+    hi   CurSearch    cterm=None       ctermfg=None  ctermbg=227
+   "hi   IncSearch    cterm=Reverse    ctermfg=None  ctermbg=None
+    hi   IncSearch    cterm=None       ctermfg=0     ctermbg=11
     hi   DiffAdd      cterm=None       ctermfg=None  ctermbg=22
     hi   DiffDelete   cterm=None       ctermfg=21    ctermbg=30
     hi   DiffChange   cterm=None       ctermfg=None  ctermbg=90
@@ -143,6 +152,8 @@ else "bg == "dark"
     hi   SpellCap     cterm=None       ctermfg=16    ctermbg=20
     hi   SpellLocal   cterm=None       ctermfg=16    ctermbg=45
     hi   SpellRare    cterm=None       ctermfg=16    ctermbg=164
+    hi   TagPunct     cterm=None       ctermfg=33    ctermbg=None
+    hi   Key          cterm=None       ctermfg=33    ctermbg=None
 endif
 " Nice spaced out format courtesy of the column utility
 " Select the lines in Visual mode and type this command:
@@ -197,6 +208,36 @@ hi link IlluminatedWordWrite  LspReferenceWrite
 hi link LspSignatureActiveParameter PmenuSel
 "------------------------
 "-------------------------------------------------------
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""
+"~~~~~~ filetype plugin highlight group tweaks ~~~~~~
+"---- base html / vim-js / vim-jsx-pretty ----
+hi  link  htmlTag                  TagPunct
+"hi  link  htmlTagName              Tag
+hi  link  htmlTagName              Keyword
+hi  link  htmlEndTag               TagPunct
+hi  link  jsxOpenPunct             htmlTag
+"hi  link  jsxTagName               htmlTagName
+hi  link  jsxTagName               Tag
+"hi  link  jsxCloseString           htmlEndTag
+hi  link  jsxCloseString           htmlTag
+hi  link  jsxClosePunct            htmlEndTag
+hi  link  jsIdentifier             Identifier
+hi  link  jsParens                 Delimiter
+hi  link  jsBraces                 Delimiter
+hi  link  jsBrackets               Delimiter
+hi  link  jsxBraces                jsBraces
+hi  link  jsComma                  Normal
+"hi  link  jsSemicolon              Normal
+"hi  link  jsClassName              Normal
+"hi  link  jsNewClassName           Type
+hi  link  jsNewClassName           Normal
+hi  link  jsClass                  Type
+hi  link  jsObjectKey              Key
+hi  link  jsIdentifierProp         Key
+"---------------------------------------------
+"
+"""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 
 " These are copied from after/syntax/php.vim, since changing the colorscheme

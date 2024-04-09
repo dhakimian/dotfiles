@@ -14,7 +14,7 @@ require('illuminate').configure({
     -- filetypes_denylist: filetypes to not illuminate, this overrides filetypes_allowlist
     filetypes_denylist = {},
     -- filetypes_allowlist: filetypes to illuminate, this is overriden by filetypes_denylist
-    filetypes_allowlist = {'php', 'sh', 'vim', 'lua', 'javascript', 'typescript', 'scala'},
+    filetypes_allowlist = {'php', 'sh', 'vim', 'lua', 'javascript', 'javascriptreact', 'typescript', 'scala'},
     -- modes_denylist: modes to not illuminate, this overrides modes_allowlist
     -- See `:help mode()` for possible values
     modes_denylist = {},
@@ -39,5 +39,5 @@ require('illuminate').configure({
     -- If nil, vim-illuminate will be disabled for large files.
     large_file_overrides = nil,
     -- min_count_to_highlight: minimum number of matches required to perform highlighting
-    min_count_to_highlight = 1,
+    min_count_to_highlight = 2,
 })
