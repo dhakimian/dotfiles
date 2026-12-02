@@ -1,7 +1,7 @@
 
 [[ -z "$PS1" ]] && return  #Don't execute this file for non-interactive shells
 
-#Add in other completions (specifically docker completion at this time, which is symlinked from /Applications/Docker.app/Contents/Resources/etc/)
+#Add in other completions, such as op and podman
 fpath=(~/.zsh/completion /opt/local/share/zsh/site-functions $fpath)
 
 # The following lines were added by compinstall
@@ -65,7 +65,7 @@ REPORTTIME=30
 
 #export PATH="$PATH:/opt/local/bin:$HOME/bin"
 #export PATH="/opt/local/bin:$PATH:$HOME/bin"
-export PATH="/opt/local/libexec/gnubin:/opt/local/bin:$PATH:$HOME/bin"
+export PATH="/opt/local/libexec/gnubin:/opt/local/bin:$PATH:$HOME/bin:$HOME/.composer/vendor/bin"
 
 export EDITOR=`which nvim`
 export CLICOLOR=1
@@ -79,6 +79,7 @@ eval `gdircolors ~/.dir_colors`
 
 alias vi='nvim'
 alias vimdiff='nvim -d'
+alias docker='podman'
 alias sed='gsed'
 alias ls='gls --color=auto'
 alias grep='grep --color=auto'
@@ -102,10 +103,65 @@ function mkgitline {
 		echo -n ''
 	fi
 }
-
 if [ -e "${HOME}/.iterm2_shell_integration.zsh" ]; then
 	source "${HOME}/.iterm2_shell_integration.zsh"
 	iterm2_print_user_vars() {
 		iterm2_set_user_var gitLine "$(mkgitline)"
 	}
+fi
+
+#Reference: https://apple.stackexchange.com/a/306414
+function tabc() {
+	NAME=$1; if [ -z "$NAME" ]; then NAME="Default"; fi 
+	# if you have trouble with this, change
+	# "Default" to the name of your default theme
+	echo -e "\033]50;SetProfile=$NAME\a"
+}
+function tab-reset() {
+	NAME="Default"
+	echo -e "\033]50;SetProfile=$NAME\a"
+}
+function colorssh() {
+	if [[ -n "$ITERM_SESSION_ID" ]]; then
+		#trap "tab-reset" INT EXIT     trapping INT is causing issues with ctrl-c
+		trap "tab-reset" EXIT
+		if [[ "$*" =~ "\.dev1\." ]]; then
+			tabc dev
+		elif [[ "$*" =~ "\.test1\." ]]; then
+			tabc test
+		fi
+	fi
+	#ssh $*
+	#use built-in ssh with Apple keychain integration rather than the one installed through port (which doesn't have that)
+	/usr/bin/ssh $*
+}
+compdef _ssh tabc=ssh
+compdef _ssh colorssh=ssh
+alias ssh="colorssh"
+
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/Users/MWQ786/work/google-cloud-sdk/path.zsh.inc' ]; then
+  source '/Users/MWQ786/work/google-cloud-sdk/path.zsh.inc'
+fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/Users/MWQ786/work/google-cloud-sdk/completion.zsh.inc' ]; then
+  source '/Users/MWQ786/work/google-cloud-sdk/completion.zsh.inc';
+fi
+
+if [ -f /usr/local/bin/aws_completer ]; then
+  complete -C '/usr/local/bin/aws_completer' aws
+fi
+
+if [ -f /opt/local/share/nvm/init-nvm.sh ]; then
+  source /opt/local/share/nvm/init-nvm.sh
+fi
+
+if [ -f ~/.harness_func ]; then
+  source ~/.harness_func
+fi
+
+if [ -f ~/.config/op/plugins.sh ]; then
+  source ~/.config/op/plugins.sh
 fi

@@ -1,9 +1,11 @@
 " Vim color file
-" Maintainer:   Daniel Hakimian <dhakimian@nwss.co>
-" Last Change:  2024-02-13
+" Maintainer:   Daniel Hakimian <darahalian@gmail.com>
+" Last Change:  2026-12-02
 
-set t_Co=256
+"set t_Co=256
+"set notermguicolors
 highlight clear
+"colo vim
 let g:colors_name="dhakimian"
 
 " Daniel Hakimian's personal ViM colorscheme
@@ -37,162 +39,173 @@ let g:colors_name="dhakimian"
 
 " TODO: sort hi statements in reasonable order
 
-if &bg == "light"
-    hi   Normal       cterm=None       ctermfg=16    ctermbg=231
-   "hi   Comment      cterm=None       ctermfg=63    ctermbg=None
-    hi   Comment      cterm=None       ctermfg=245   ctermbg=None
-   "hi   MatchParen   cterm=None       ctermfg=None  ctermbg=254
-    hi   MatchParen   cterm=bold       ctermfg=0     ctermbg=254
-    hi   Constant     cterm=None       ctermfg=124   ctermbg=None
-   "hi   Constant     cterm=None       ctermfg=160   ctermbg=None
-    hi   String       cterm=None       ctermfg=28    ctermbg=None
-    hi   Type         cterm=bold       ctermfg=40    ctermbg=None
-    hi   Function     cterm=None       ctermfg=93    ctermbg=None
-    hi   Identifier   cterm=None       ctermfg=31    ctermbg=None
-    hi   Delimiter    cterm=None       ctermfg=200   ctermbg=None
-   "hi   Folded       cterm=bold       ctermfg=207   ctermbg=None
-   "hi   FoldColumn   cterm=bold       ctermfg=207   ctermbg=254
-    hi   Folded       cterm=bold       ctermfg=21    ctermbg=None
-    hi   FoldColumn   cterm=bold       ctermfg=21    ctermbg=254
-   "hi   LineNr       cterm=None       ctermfg=242   ctermbg=255
-    hi   LineNr       cterm=None       ctermfg=245   ctermbg=254
-    hi   CursorLine   cterm=None       ctermfg=None  ctermbg=255
-   "hi   CursorLineNr cterm=None       ctermfg=130   ctermbg=None
-    hi   CursorLineNr cterm=None       ctermfg=16    ctermbg=254
-    hi   CursorColumn cterm=None       ctermfg=None  ctermbg=255
-    hi   ColorColumn  cterm=None       ctermfg=None  ctermbg=224
-    hi   SpecialKey   cterm=None       ctermfg=248   ctermbg=None
-    hi   Whitespace   cterm=None       ctermfg=248   ctermbg=None
-    hi   NonText      cterm=bold       ctermfg=63    ctermbg=231
-    hi   Visual       cterm=None       ctermfg=None  ctermbg=253
-    hi   TabLine      cterm=underline  ctermfg=16    ctermbg=252
-    hi   TabLineFill  cterm=None       ctermfg=None  ctermbg=244
-    hi   TabLineSel   cterm=bold       ctermfg=16    ctermbg=None
-    hi   StatusLine   cterm=bold       ctermfg=231   ctermbg=16
-    hi   StatusLineNC cterm=None       ctermfg=16    ctermbg=251
+if &bg == 'light'
+    hi   Normal       cterm=NONE       ctermfg=16    ctermbg=231         guifg=#000000    guibg=#ffffff
+   "hi   Comment      cterm=NONE       ctermfg=63    ctermbg=NONE        guifg=#5f5fff    guibg=NONE
+    hi   Comment      cterm=NONE       ctermfg=245   ctermbg=NONE        guifg=#8a8a8a    guibg=NONE
+   "hi   MatchParen   cterm=NONE       ctermfg=NONE  ctermbg=254         guifg=NONE       guibg=#e4e4e4
+    hi   MatchParen   cterm=bold       ctermfg=0     ctermbg=254         guifg=#000000    guibg=#e4e4e4
+    hi   Constant     cterm=NONE       ctermfg=124   ctermbg=NONE        guifg=#af0000    guibg=NONE
+   "hi   Constant     cterm=NONE       ctermfg=160   ctermbg=NONE        guifg=#d70000    guibg=NONE
+    hi   String       cterm=NONE       ctermfg=28    ctermbg=NONE        guifg=#008700    guibg=NONE
+    hi   Type         cterm=bold       ctermfg=40    ctermbg=NONE        guifg=#00d700    guibg=NONE
+    hi   Function     cterm=NONE       ctermfg=93    ctermbg=NONE        guifg=#8700ff    guibg=NONE
+    hi   Identifier   cterm=NONE       ctermfg=31    ctermbg=NONE        guifg=#0087af    guibg=NONE
+    hi   Delimiter    cterm=NONE       ctermfg=200   ctermbg=NONE        guifg=#ff00d7    guibg=NONE
+   "hi   Folded       cterm=bold       ctermfg=207   ctermbg=NONE        guifg=#ff5fff    guibg=NONE
+   "hi   FoldColumn   cterm=bold       ctermfg=207   ctermbg=254         guifg=#ff5fff    guibg=#e4e4e4
+    hi   Folded       cterm=bold       ctermfg=21    ctermbg=NONE        guifg=#0000ff    guibg=NONE
+    hi   FoldColumn   cterm=bold       ctermfg=21    ctermbg=254         guifg=#0000ff    guibg=#e4e4e4
+   "hi   LineNr       cterm=NONE       ctermfg=242   ctermbg=255         guifg=#666666    guibg=#eeeeee
+    hi   LineNr       cterm=NONE       ctermfg=245   ctermbg=254         guifg=#8a8a8a    guibg=#e4e4e4
+    hi   CursorLine   cterm=NONE       ctermfg=NONE  ctermbg=255         guifg=NONE       guibg=#eeeeee
+   "hi   CursorLineNr cterm=NONE       ctermfg=130   ctermbg=NONE        guifg=#af5f00    guibg=NONE
+    hi   CursorLineNr cterm=NONE       ctermfg=16    ctermbg=254         guifg=#000000    guibg=#e4e4e4
+    hi   CursorColumn cterm=NONE       ctermfg=NONE  ctermbg=255         guifg=NONE       guibg=#eeeeee
+    hi   ColorColumn  cterm=NONE       ctermfg=NONE  ctermbg=224         guifg=NONE       guibg=#ffd7d7
+    hi   SpecialKey   cterm=NONE       ctermfg=248   ctermbg=NONE        guifg=#a8a8a8    guibg=NONE
+    hi   Whitespace   cterm=NONE       ctermfg=248   ctermbg=NONE        guifg=#a8a8a8    guibg=NONE
+    hi   NonText      cterm=bold       ctermfg=63    ctermbg=231         guifg=#5f5fff    guibg=#ffffff
+    hi   Visual       cterm=NONE       ctermfg=NONE  ctermbg=253         guifg=NONE       guibg=#dadada
+    hi   TabLine      cterm=underline  ctermfg=16    ctermbg=252         guifg=#000000    guibg=#d0d0d0
+    hi   TabLineFill  cterm=NONE       ctermfg=NONE  ctermbg=244         guifg=NONE       guibg=#808080
+    hi   TabLineSel   cterm=bold       ctermfg=16    ctermbg=NONE        guifg=#000000    guibg=NONE
+    hi   StatusLine   cterm=bold       ctermfg=231   ctermbg=16          guifg=#ffffff    guibg=#000000
+    hi   StatusLineNC cterm=NONE       ctermfg=16    ctermbg=251         guifg=#000000    guibg=#c6c6c6
 "diff colors don't work quite as well here as with the dark version
-    hi   DiffAdd      cterm=None       ctermfg=None  ctermbg=22
-    hi   DiffDelete   cterm=None       ctermfg=12    ctermbg=38
-    hi   DiffChange   cterm=None       ctermfg=None  ctermbg=127
-    hi   DiffText     cterm=None       ctermfg=None  ctermbg=124
-    hi   SpellBad     cterm=None       ctermfg=231   ctermbg=197
-    hi   SpellCap     cterm=None       ctermfg=231   ctermbg=27
-    hi   SpellLocal   cterm=None       ctermfg=231   ctermbg=45
-    hi   SpellRare    cterm=None       ctermfg=231   ctermbg=201
-    hi   TagPunct     cterm=None       ctermfg=33    ctermbg=None
-    hi   Key          cterm=None       ctermfg=33    ctermbg=None
+    hi   DiffAdd      cterm=NONE       ctermfg=NONE  ctermbg=22          guifg=NONE       guibg=#005f00
+    hi   DiffDelete   cterm=NONE       ctermfg=12    ctermbg=38          guifg=#0000ff    guibg=#00afd7
+    hi   DiffChange   cterm=NONE       ctermfg=NONE  ctermbg=127         guifg=NONE       guibg=#af00af
+    hi   DiffText     cterm=NONE       ctermfg=NONE  ctermbg=124         guifg=NONE       guibg=#af0000
+    hi   SpellBad     cterm=NONE       ctermfg=231   ctermbg=197         guifg=#ffffff    guibg=#ff005f
+    hi   SpellCap     cterm=NONE       ctermfg=231   ctermbg=27          guifg=#ffffff    guibg=#005fff
+    hi   SpellLocal   cterm=NONE       ctermfg=231   ctermbg=45          guifg=#ffffff    guibg=#00d7ff
+    hi   SpellRare    cterm=NONE       ctermfg=231   ctermbg=201         guifg=#ffffff    guibg=#ff00ff
+    hi   TagPunct     cterm=NONE       ctermfg=33    ctermbg=NONE        guifg=#0087ff    guibg=NONE
+    hi   Key          cterm=NONE       ctermfg=33    ctermbg=NONE        guifg=#0087ff    guibg=NONE
 
-else "bg == "dark"
-    hi   Normal       cterm=None       ctermfg=249   ctermbg=16
-    hi   Comment      cterm=None       ctermfg=243   ctermbg=None
-   "hi   Comment      cterm=None       ctermfg=63    ctermbg=None
-   "hi   Comment      cterm=None       ctermfg=69    ctermbg=None
-   "hi   MatchParen   cterm=None       ctermfg=None  ctermbg=20
-    hi   MatchParen   cterm=bold       ctermfg=255   ctermbg=235
-    hi   String       cterm=None       ctermfg=34    ctermbg=None
-   "hi   String       cterm=None       ctermfg=40    ctermbg=None
-   "hi   Type         cterm=None       ctermfg=46    ctermbg=None
-    hi   Type         cterm=bold       ctermfg=40    ctermbg=None
-   "hi   Pmenu        cterm=None       ctermfg=233   ctermbg=177
-   "hi   Pmenu        cterm=None       ctermfg=233   ctermbg=141
-    hi   Pmenu        cterm=None       ctermfg=16    ctermbg=111
-   "hi   PmenuSel     cterm=None       ctermfg=233   ctermbg=252
-    hi   PmenuSel     cterm=None       ctermfg=16    ctermbg=178
-   "hi   PmenuSbar    cterm=None       ctermfg=None  ctermbg=139
-    hi   PmenuSbar    cterm=None       ctermfg=None  ctermbg=243
-    hi   PmenuThumb   cterm=None       ctermfg=None  ctermbg=254
-    hi   Function     cterm=None       ctermfg=135   ctermbg=None
-    hi   Identifier   cterm=bold       ctermfg=38    ctermbg=None
-    hi   Delimiter    cterm=None       ctermfg=214   ctermbg=None
-   "hi   Delimiter    cterm=None       ctermfg=208   ctermbg=None
-    hi   Statement    cterm=None       ctermfg=130   ctermbg=None
-   "hi   Constant     cterm=None       ctermfg=124   ctermbg=None
-    hi   Constant     cterm=None       ctermfg=160   ctermbg=None
-    hi   PreProc      cterm=None       ctermfg=207   ctermbg=None
-   "hi   PreProc      cterm=None       ctermfg=133   ctermbg=None
-    hi   Special      cterm=None       ctermfg=201   ctermbg=None
-    hi   Folded       cterm=bold       ctermfg=207   ctermbg=None
-    hi   FoldColumn   cterm=bold       ctermfg=207   ctermbg=234
-   "hi   LineNr       cterm=None       ctermfg=242   ctermbg=233
-   "hi   LineNr       cterm=None       ctermfg=240   ctermbg=235
-    hi   LineNr       cterm=None       ctermfg=242   ctermbg=234
-    hi   CursorLine   cterm=None       ctermfg=None  ctermbg=233
-   "hi   CursorLineNr cterm=None       ctermfg=254   ctermbg=None
-    hi   CursorLineNr cterm=None       ctermfg=251   ctermbg=234
-    hi   CursorColumn cterm=None       ctermfg=None  ctermbg=233
-    hi   ColorColumn  cterm=None       ctermfg=None  ctermbg=17
-    hi   NonText      cterm=None       ctermfg=63    ctermbg=232
-    hi   Visual       cterm=None       ctermfg=None  ctermbg=240
-    hi   SpecialKey   cterm=None       ctermfg=20    ctermbg=233
-    hi   Whitespace   cterm=None       ctermfg=20    ctermbg=233
-    hi   Directory    cterm=None       ctermfg=63    ctermbg=None
-    hi   Title        cterm=None       ctermfg=190   ctermbg=None
-    hi   TabLine      cterm=underline  ctermfg=16    ctermbg=247
-    hi   TabLineFill  cterm=None       ctermfg=None  ctermbg=250
-    hi   TabLineSel   cterm=bold       ctermfg=231   ctermbg=None
-    hi   StatusLine   cterm=bold       ctermfg=16    ctermbg=231
-    hi   StatusLineNC cterm=None       ctermfg=16    ctermbg=244
-    hi   Question     cterm=None       ctermfg=40    ctermbg=None
-    hi   MoreMsg      cterm=None       ctermfg=40    ctermbg=None
-    hi   ModeMsg      cterm=bold       ctermfg=231   ctermbg=None
-    hi   WarningMsg   cterm=None       ctermfg=160   ctermbg=None
-    hi   ErrorMsg     cterm=bold       ctermfg=231   ctermbg=124
-    hi   Error        cterm=None       ctermfg=231   ctermbg=196
-    hi   Todo         cterm=None       ctermfg=16    ctermbg=231
-   "hi   Search       cterm=None       ctermfg=None  ctermbg=156
-    hi   Search       cterm=None       ctermfg=None  ctermbg=229
-    hi   CurSearch    cterm=None       ctermfg=None  ctermbg=227
-   "hi   IncSearch    cterm=Reverse    ctermfg=None  ctermbg=None
-    hi   IncSearch    cterm=None       ctermfg=0     ctermbg=11
-    hi   DiffAdd      cterm=None       ctermfg=None  ctermbg=22
-    hi   DiffDelete   cterm=None       ctermfg=21    ctermbg=30
-    hi   DiffChange   cterm=None       ctermfg=None  ctermbg=90
-    hi   DiffText     cterm=None       ctermfg=None  ctermbg=88
-    hi   SpellBad     cterm=None       ctermfg=16    ctermbg=160
-    hi   SpellCap     cterm=None       ctermfg=16    ctermbg=20
-    hi   SpellLocal   cterm=None       ctermfg=16    ctermbg=45
-    hi   SpellRare    cterm=None       ctermfg=16    ctermbg=164
-    hi   TagPunct     cterm=None       ctermfg=33    ctermbg=None
-    hi   Key          cterm=None       ctermfg=33    ctermbg=None
+else "bg == 'dark'
+    hi   Normal       cterm=NONE       ctermfg=249   ctermbg=16          guifg=#b2b2b2    guibg=#000000
+    hi   Comment      cterm=NONE       ctermfg=243   ctermbg=NONE        guifg=#767676    guibg=NONE
+   "hi   Comment      cterm=NONE       ctermfg=63    ctermbg=NONE        guifg=#5f5fff    guibg=NONE
+   "hi   Comment      cterm=NONE       ctermfg=69    ctermbg=NONE        guifg=#5f87ff    guibg=NONE
+   "hi   MatchParen   cterm=NONE       ctermfg=NONE  ctermbg=20          guifg=NONE       guibg=#0000d7
+    hi   MatchParen   cterm=bold       ctermfg=255   ctermbg=235         guifg=#eeeeee    guibg=#262626
+    hi   String       cterm=NONE       ctermfg=34    ctermbg=NONE        guifg=#00af00    guibg=NONE
+   "hi   String       cterm=NONE       ctermfg=40    ctermbg=NONE        guifg=#00d700    guibg=NONE
+   "hi   Type         cterm=NONE       ctermfg=46    ctermbg=NONE        guifg=#00ff00    guibg=NONE
+    hi   Type         cterm=bold       ctermfg=40    ctermbg=NONE        guifg=#00d700    guibg=NONE
+   "hi   Pmenu        cterm=NONE       ctermfg=233   ctermbg=177         guifg=#121212    guibg=#d787ff
+   "hi   Pmenu        cterm=NONE       ctermfg=233   ctermbg=141         guifg=#121212    guibg=#af87ff
+    hi   Pmenu        cterm=NONE       ctermfg=16    ctermbg=111         guifg=#000000    guibg=#87afff
+   "hi   PmenuSel     cterm=NONE       ctermfg=233   ctermbg=252         guifg=#121212    guibg=#d0d0d0
+    hi   PmenuSel     cterm=NONE       ctermfg=16    ctermbg=178         guifg=#000000    guibg=#d7af00
+   "hi   PmenuSbar    cterm=NONE       ctermfg=NONE  ctermbg=139         guifg=NONE       guibg=#af87af
+    hi   PmenuSbar    cterm=NONE       ctermfg=NONE  ctermbg=243         guifg=NONE       guibg=#767676
+    hi   PmenuThumb   cterm=NONE       ctermfg=NONE  ctermbg=254         guifg=NONE       guibg=#e4e4e4
+    hi   Function     cterm=NONE       ctermfg=135   ctermbg=NONE        guifg=#af5fff    guibg=NONE
+    hi   Identifier   cterm=bold       ctermfg=38    ctermbg=NONE        guifg=#00afd7    guibg=NONE
+    hi   Delimiter    cterm=NONE       ctermfg=214   ctermbg=NONE        guifg=#ffaf00    guibg=NONE
+   "hi   Delimiter    cterm=NONE       ctermfg=208   ctermbg=NONE        guifg=#ff8700    guibg=NONE
+    hi   Statement    cterm=NONE       ctermfg=130   ctermbg=NONE        guifg=#af5f00    guibg=NONE
+   "hi   Operator     cterm=NONE       ctermfg=130   ctermbg=NONE        guifg=#af5f00    guibg=NONE
+   "hi   Operator     cterm=NONE       ctermfg=88    ctermbg=NONE        guifg=#af5f00    guibg=NONE
+    hi   Operator     cterm=NONE       ctermfg=94    ctermbg=NONE        guifg=#af5f00    guibg=NONE
+   "hi   Constant     cterm=NONE       ctermfg=124   ctermbg=NONE        guifg=#af0000    guibg=NONE
+    hi   Constant     cterm=NONE       ctermfg=160   ctermbg=NONE        guifg=#d70000    guibg=NONE
+    hi   PreProc      cterm=NONE       ctermfg=207   ctermbg=NONE        guifg=#ff5fff    guibg=NONE
+   "hi   PreProc      cterm=NONE       ctermfg=133   ctermbg=NONE        guifg=#af5faf    guibg=NONE
+    hi   Special      cterm=NONE       ctermfg=201   ctermbg=NONE        guifg=#ff00ff    guibg=NONE
+    hi   Folded       cterm=bold       ctermfg=207   ctermbg=NONE        guifg=#ff5fff    guibg=NONE
+    hi   FoldColumn   cterm=bold       ctermfg=207   ctermbg=234         guifg=#ff5fff    guibg=#1c1c1c
+   "hi   LineNr       cterm=NONE       ctermfg=242   ctermbg=233         guifg=#666666    guibg=#121212
+   "hi   LineNr       cterm=NONE       ctermfg=240   ctermbg=235         guifg=#585858    guibg=#262626
+    hi   LineNr       cterm=NONE       ctermfg=242   ctermbg=234         guifg=#666666    guibg=#1c1c1c
+    hi   CursorLine   cterm=NONE       ctermfg=NONE  ctermbg=233         guifg=NONE       guibg=#121212
+   "hi   CursorLineNr cterm=NONE       ctermfg=254   ctermbg=NONE        guifg=#e4e4e4    guibg=NONE
+    hi   CursorLineNr cterm=NONE       ctermfg=251   ctermbg=234         guifg=#c6c6c6    guibg=#1c1c1c
+    hi   CursorColumn cterm=NONE       ctermfg=NONE  ctermbg=233         guifg=NONE       guibg=#121212
+    hi   ColorColumn  cterm=NONE       ctermfg=NONE  ctermbg=17          guifg=NONE       guibg=#00005f
+    hi   NonText      cterm=NONE       ctermfg=63    ctermbg=232         guifg=#5f5fff    guibg=#080808
+    hi   Visual       cterm=NONE       ctermfg=NONE  ctermbg=240         guifg=NONE       guibg=#585858
+    hi   SpecialKey   cterm=NONE       ctermfg=20    ctermbg=233         guifg=#0000d7    guibg=#121212
+    hi   Whitespace   cterm=NONE       ctermfg=20    ctermbg=233         guifg=#0000d7    guibg=#121212
+    hi   Directory    cterm=NONE       ctermfg=63    ctermbg=NONE        guifg=#5f5fff    guibg=NONE
+    hi   Title        cterm=NONE       ctermfg=190   ctermbg=NONE        guifg=#d7ff00    guibg=NONE
+    hi   Modif        cterm=NONE       ctermfg=190   ctermbg=16          guifg=#d7ff00    guibg=#000000
+    hi   TabLine      cterm=underline  ctermfg=16    ctermbg=247         guifg=#000000    guibg=#9e9e9e
+    hi   TabLineFill  cterm=NONE       ctermfg=NONE  ctermbg=250         guifg=NONE       guibg=#bcbcbc
+    hi   TabLineSel   cterm=bold       ctermfg=231   ctermbg=NONE        guifg=#ffffff    guibg=NONE
+    hi   StatusLine   cterm=bold       ctermfg=16    ctermbg=231         guifg=#000000    guibg=#ffffff
+    hi   StatusLineNC cterm=NONE       ctermfg=16    ctermbg=244         guifg=#000000    guibg=#808080
+    hi   Question     cterm=NONE       ctermfg=40    ctermbg=NONE        guifg=#00d700    guibg=NONE
+    hi   MoreMsg      cterm=NONE       ctermfg=40    ctermbg=NONE        guifg=#00d700    guibg=NONE
+    hi   ModeMsg      cterm=bold       ctermfg=231   ctermbg=NONE        guifg=#ffffff    guibg=NONE
+    hi   WarningMsg   cterm=NONE       ctermfg=160   ctermbg=NONE        guifg=#d70000    guibg=NONE
+    hi   ErrorMsg     cterm=bold       ctermfg=231   ctermbg=124         guifg=#ffffff    guibg=#af0000
+   if has('nvim')
+       hi   Error        cterm=NONE       ctermfg=231   ctermbg=196         guifg=NvimLightGrey1 guibg=NvimDarkRed
+   else
+       hi   Error        cterm=NONE       ctermfg=231   ctermbg=196         guifg=#ffffff    guibg=#ff0000
+   endif
+    hi   Todo         cterm=NONE       ctermfg=16    ctermbg=231         guifg=#000000    guibg=#ffffff
+   "hi   Search       cterm=NONE       ctermfg=NONE  ctermbg=156         guifg=NONE       guibg=#afff87
+    hi   Search       cterm=NONE       ctermfg=NONE  ctermbg=229         guifg=NONE       guibg=#ffffaf
+    hi   CurSearch    cterm=NONE       ctermfg=NONE  ctermbg=227         guifg=NONE       guibg=#ffff5f
+   "hi   IncSearch    cterm=Reverse    ctermfg=NONE  ctermbg=NONE        guifg=NONE       guibg=NONE
+    hi   IncSearch    cterm=NONE       ctermfg=0     ctermbg=11          guifg=#000000    guibg=#ffff00
+    hi   DiffAdd      cterm=NONE       ctermfg=NONE  ctermbg=22          guifg=NONE       guibg=#005f00
+    hi   DiffDelete   cterm=NONE       ctermfg=21    ctermbg=30          guifg=#0000ff    guibg=#008787
+    hi   DiffChange   cterm=NONE       ctermfg=NONE  ctermbg=90          guifg=NONE       guibg=#870087
+    hi   DiffText     cterm=NONE       ctermfg=NONE  ctermbg=88          guifg=NONE       guibg=#870000
+    hi   SpellBad     cterm=NONE       ctermfg=16    ctermbg=160         guifg=#000000    guibg=#d70000
+    hi   SpellCap     cterm=NONE       ctermfg=16    ctermbg=20          guifg=#000000    guibg=#0000d7
+    hi   SpellLocal   cterm=NONE       ctermfg=16    ctermbg=45          guifg=#000000    guibg=#00d7ff
+    hi   SpellRare    cterm=NONE       ctermfg=16    ctermbg=164         guifg=#000000    guibg=#d700d7
+    hi   TagPunct     cterm=NONE       ctermfg=33    ctermbg=NONE        guifg=#0087ff    guibg=NONE
+    hi   Key          cterm=NONE       ctermfg=33    ctermbg=NONE        guifg=#0087ff    guibg=NONE
 endif
 " Nice spaced out format courtesy of the column utility
 " Select the lines in Visual mode and type this command:
 " :'<,'>!column -t
 
+hi clear NormalFloat
+hi link NormalFloat Pmenu
+
 " -- Highlight groups for vim-lsp plugin; keeping them defined just in case I
 " -- want to use standard vim over nvim for something
 " LSP highlighting (Same colors work for both light and dark schemes)
-hi  LspReference         cterm=underline  ctermfg=None  ctermbg=None
-hi  LspErrorHighlight    cterm=None       ctermfg=231   ctermbg=196
-hi  LspErrorText         cterm=None       ctermfg=231   ctermbg=196
-hi  LspWarningHighlight  cterm=None       ctermfg=16    ctermbg=208
-hi  LspWarningText       cterm=None       ctermfg=16    ctermbg=208
-hi  LspHintHighlight     cterm=None       ctermfg=None  ctermbg=159
-hi  LspHintText          cterm=None       ctermfg=None  ctermbg=159
+hi  LspReference         cterm=underline  ctermfg=NONE  ctermbg=NONE  guifg=NONE     guibg=NONE
+hi  LspErrorHighlight    cterm=NONE       ctermfg=231   ctermbg=196   guifg=#ffffff  guibg=#ff0000
+hi  LspErrorText         cterm=NONE       ctermfg=231   ctermbg=196   guifg=#ffffff  guibg=#ff0000
+hi  LspWarningHighlight  cterm=NONE       ctermfg=16    ctermbg=208   guifg=#000000  guibg=#ff8700
+hi  LspWarningText       cterm=NONE       ctermfg=16    ctermbg=208   guifg=#000000  guibg=#ff8700
+hi  LspHintHighlight     cterm=NONE       ctermfg=NONE  ctermbg=159   guifg=NONE     guibg=#afffff
+hi  LspHintText          cterm=NONE       ctermfg=NONE  ctermbg=159   guifg=NONE     guibg=#afffff
 "hi LspInformationHighlight
 "hi LspInformationText
 "------------------------
 
 "------ NeoVim builtin LSP highlight groups ------
 "hi  DiagnosticError  ...
-hi  DiagnosticWarn   cterm=None  ctermfg=208  ctermbg=None
-"hi  DiagnosticHint   cterm=None  ctermfg=159  ctermbg=None
-hi  DiagnosticHint   cterm=None  ctermfg=Cyan  ctermbg=None
+hi  DiagnosticWarn   cterm=NONE  ctermfg=208  ctermbg=NONE  guifg=#ff8700  guibg=NONE
+"hi  DiagnosticHint   cterm=NONE  ctermfg=159  ctermbg=NONE  guifg=#afffff  guibg=NONE
+hi  DiagnosticHint   cterm=NONE  ctermfg=Cyan  ctermbg=NONE guifg=Cyan     guibg=NONE
 "hi  DiagnosticInfo   ...
-hi  DiagnosticUnderlineError  cterm=None  ctermfg=231   ctermbg=196
-"hi  DiagnosticUnderlineWarn   cterm=None  ctermfg=16    ctermbg=208
-hi  DiagnosticUnderlineWarn   cterm=undercurl  ctermfg=None  ctermbg=None  guisp=Orange
-"hi  DiagnosticUnderlineHint   cterm=None  ctermfg=None  ctermbg=253
-"hi  DiagnosticUnderlineHint   cterm=None  ctermfg=None  ctermbg=159
-hi  DiagnosticUnderlineHint   cterm=undercurl  ctermfg=None  ctermbg=None  guisp=Cyan
-hi  DiagnosticUnderlineInfo   cterm=undercurl  ctermfg=None  ctermbg=None  guisp=Blue
+hi  DiagnosticUnderlineError  cterm=NONE  ctermfg=231   ctermbg=196   guifg=#ffffff  guibg=#ff0000
+"hi  DiagnosticUnderlineWarn   cterm=NONE  ctermfg=16    ctermbg=208  guifg=#000000  guibg=#ff8700
+hi  DiagnosticUnderlineWarn   cterm=undercurl  ctermfg=NONE  ctermbg=NONE  guisp=Orange
+"hi  DiagnosticUnderlineHint   cterm=NONE  ctermfg=NONE  ctermbg=253  guifg=NONE  guibg=#dadada
+"hi  DiagnosticUnderlineHint   cterm=NONE  ctermfg=NONE  ctermbg=159  guifg=NONE  guibg=#afffff
+hi  DiagnosticUnderlineHint   cterm=undercurl  ctermfg=NONE  ctermbg=NONE  guisp=Cyan
+hi  DiagnosticUnderlineInfo   cterm=undercurl  ctermfg=NONE  ctermbg=NONE  guisp=Blue
 
-hi  LspReferenceText   cterm=underline  ctermfg=None  ctermbg=None  gui=underline
-hi  LspReferenceRead   cterm=underline  ctermfg=None  ctermbg=None  gui=underline
+hi  LspReferenceText   cterm=underline  ctermfg=NONE  ctermbg=NONE  gui=underline
+hi  LspReferenceRead   cterm=underline  ctermfg=NONE  ctermbg=NONE  gui=underline
 if &bg == "light"
-    hi  LspReferenceWrite  cterm=underline  ctermfg=None  ctermbg=255   gui=underline
+    hi  LspReferenceWrite  cterm=underline  ctermfg=NONE  ctermbg=255   gui=underline  guifg=NONE  guibg=#eeeeee
 else "bg == "dark"
-    hi  LspReferenceWrite  cterm=underline  ctermfg=None  ctermbg=235   gui=underline
+    hi  LspReferenceWrite  cterm=underline  ctermfg=NONE  ctermbg=235   gui=underline  guifg=NONE  guibg=#262626
 endif
 "-------------------------------------------------
 "
@@ -204,9 +217,13 @@ hi link IlluminatedWordRead   LspReferenceRead
 hi link IlluminatedWordWrite  LspReferenceWrite
 "--------------------
 "-- lsp_signature.nvim --
-"hi LspSignatureActiveParameter cterm=None ctermfg=None ctermbg=189
+"hi LspSignatureActiveParameter cterm=NONE ctermfg=NONE ctermbg=189
 hi link LspSignatureActiveParameter PmenuSel
 "------------------------
+"-- copilot --
+hi   CopilotSuggestion cterm=NONE  ctermfg=19    ctermbg=NONE        guifg=#0000af    guibg=NONE
+"hi   CopilotSuggestion cterm=NONE  ctermfg=122   ctermbg=NONE        guifg=#58cdae    guibg=NONE
+"-------------
 "-------------------------------------------------------
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""

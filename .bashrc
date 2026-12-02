@@ -48,3 +48,8 @@ if [ $EUID -eq 0 ]; then
 else
     export PS1='\[\033[0;31m\]$(returncode)\[\033[01;32m\]\u@\h\[\033[01;34m\] \w >\[\033[00m\] '
 fi
+
+#export NVM_DIR="$HOME/.nvm"
+#[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+#[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+source /opt/local/share/nvm/init-nvm.sh

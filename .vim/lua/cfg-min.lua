@@ -1,23 +1,19 @@
-LspConfig = require('lspconfig')
+-- -- Disable Global Default LSP keybindings in favor of my own
+-- vim.keymap.del('n', 'grn')
+-- vim.keymap.del('n', 'gra')
+-- vim.keymap.del('n', 'grr')
+-- vim.keymap.del('n', 'gri')
+-- vim.keymap.del('n', 'grt')
 
-local on_attach = function(client, bufnr)
-	local buf_keymap_opts = { noremap=true, silent=true, buffer=bufnr }
-	vim.keymap.set('n', 'gr', '<cmd>lua vim.lsp.buf.references()<CR>', buf_keymap_opts)
-end
-
-local servers = {
-	intelephense = {},
-	bashls = {},
-	vimls = {},
-	lua_ls = {},
-	tsserver = {},
-}
-for lsp,opts in pairs(servers) do
-	local setup_options = {
-		on_attach = on_attach,
-	}
-	for field,value in pairs(opts) do
-		setup_options[field] = value
+vim.api.nvim_create_autocmd('LspAttach', {
+	callback = function(args)
+	local buf_keymap_opts = { noremap=true, silent=true, buffer=args.buf }
+	-- vim.keymap.set('n', 'gr', vim.lsp.buf.references, buf_keymap_opts)
 	end
-	LspConfig[lsp].setup(setup_options)
-end
+})
+
+vim.lsp.enable('intelephense')
+vim.lsp.enable('bashls')
+vim.lsp.enable('vimls')
+vim.lsp.enable('lua_ls')
+vim.lsp.enable('tsserver')
